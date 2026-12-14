@@ -1,0 +1,791 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ffffff"><meta name="description" content="Hamza Nasim, AI/ML engineer in Rawalpindi, Pakistan. Explore clinical AI, computer vision, speech and reasoning projects."><title>Hamza Nasim | AI/ML Engineer</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"><style>
+* {
+  box-sizing:border-box;
+}
+html {
+  scroll-padding-top:96px;
+}
+body {
+  --bg:#fff;
+  --ink:#0f172a;
+  --body:#334155;
+  --muted:#526176;
+  --accent:#1d4ed8;
+  --surface:#f5f8fc;
+  --tint:#edf3ff;
+  --line:#d4deeb;
+  --accent-ink:#fff;
+  margin:0;
+  background:var(--bg);
+  color:var(--body);
+  font:16px/1.6 Inter, sans-serif;
+}
+body.dark {
+  color-scheme:dark;
+  --bg:#0f172a;
+  --ink:#f8fafc;
+  --body:#cbd5e1;
+  --muted:#a6b5c9;
+  --accent:#60a5fa;
+  --accent-ink:#0f172a;
+  --surface:#152136;
+  --tint:#192e4b;
+  --line:#37465d;
+}
+h1,h2,h3,.brand,.monogram,.wordmark {
+  font-family:"Space Grotesk",sans-serif;
+  color:var(--ink);
+}
+h1,h2,h3,p {
+  margin:0;
+}
+h1 {
+  font-size:48px;
+  line-height:1.05;
+  letter-spacing:-.06em;
+}
+h2 {
+  font-size:32px;
+  letter-spacing:-.045em;
+  line-height:1.2;
+}
+h3 {
+  font-size:22px;
+  line-height:1.25;
+  letter-spacing:-.03em;
+}
+p {
+  max-width:70ch;
+}
+a {
+  color:var(--accent);
+  text-decoration:none;
+}
+button,input,textarea {
+  font:inherit;
+}
+button,a {
+  touch-action:manipulation;
+}
+button {
+  cursor:pointer;
+}
+a,button {
+  transition:background-color .15s,color .15s,box-shadow .15s;
+}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible {
+  outline:3px solid var(--accent);
+  outline-offset:3px;
+}
+a:active,button:active {
+  transform:translateY(1px);
+}
+[hidden] {
+  display:none!important;
+}
+.wrap {
+  width:min(1136px,calc(100% - 112px));
+  margin:auto;
+}
+.icon {
+  width:19px;
+  height:19px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.7;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  flex:none;
+}
+.skip {
+  position:fixed;
+  top:-90px;
+  left:8px;
+  z-index:20;
+  background:var(--bg);
+  padding:12px;
+}
+.skip:focus {
+  top:8px;
+}
+header {
+  position:sticky;
+  top:0;
+  z-index:9;
+  border-bottom:1px solid var(--line);
+  background:var(--bg);
+}
+.bar,.brand,.nav,.actions,.btn,.loc,.chips,.filters,.footlinks,.theme,.mobile,.floating,.utility {
+  display:flex;
+  align-items:center;
+}
+.bar {
+  min-height:72px;
+  justify-content:space-between;
+  gap:16px;
+}
+.brand {
+  gap:10px;
+  font-size:18px;
+  font-weight:700;
+  min-height:48px;
+}
+.wordmark {
+  display:grid;
+  place-items:center;
+  background:var(--ink);
+  color:var(--bg);
+  height:32px;
+  width:36px;
+  border-radius:6px;
+  font-size:16px;
+  letter-spacing:-1px;
+}
+.nav {
+  gap:2px;
+}
+.nav a,.footlinks a {
+  min-width:48px;
+  min-height:48px;
+  display:inline-grid;
+  place-items:center;
+  padding:0 10px;
+  color:var(--body);
+  font-size:14px;
+}
+.nav a[aria-current] {
+  color:var(--accent);
+  box-shadow:inset 0 -2px var(--accent);
+}
+.nav a:hover,.footlinks a:hover {
+  background:var(--tint);
+  color:var(--accent);
+}
+.theme,.mobile {
+  width:48px;
+  height:48px;
+  justify-content:center;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:10px;
+  color:var(--ink);
+}
+.mobile,.dark .moon,body:not(.dark) .sun {
+  display:none;
+}
+.utility {
+  gap:8px;
+}
+.hero {
+  display:grid;
+  grid-template-columns:1.1fr 1fr;
+  gap:48px;
+  align-items:center;
+  padding:64px 0;
+}
+.loc {
+  font-size:14px;
+  gap:8px;
+  color:var(--muted);
+  margin-bottom:24px;
+}
+.loc .icon {
+  width:16px;
+}
+.role {
+  font-family:"Space Grotesk",sans-serif;
+  font-size:clamp(25px,2.6vw,38px);
+  font-weight:600;
+  line-height:1.25;
+  letter-spacing:-.04em;
+  color:var(--accent);
+  margin:8px 0 16px;
+}
+.lead {
+  font-size:18px;
+  max-width:48ch;
+}
+.actions {
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:24px;
+}
+.btn,.filters button {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:10px 16px;
+  min-height:48px;
+  min-width:48px;
+  border:1px solid var(--line);
+  border-radius:8px;
+  background:var(--bg);
+  color:var(--ink);
+  font-weight:600;
+  font-size:14px;
+}
+.btn.primary,.filters button[aria-pressed=true] {
+  background:var(--accent);
+  color:var(--accent-ink);
+  border-color:var(--accent);
+}
+.btn.green,.floating {
+  background:#25d366;
+  color:#082e1c;
+  border:1px solid #108044;
+}
+.btn:hover,.filters button:hover,.theme:hover,.mobile:hover,.floating:hover {
+  box-shadow:0 0 0 2px var(--accent);
+}
+.plate {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  height: clamp(256px, 24vw, 352px);
+  border-radius: 20px;
+  background: #203966;
+}
+.plate img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 5%;
+}
+.monogram {
+  font-size:72px;
+  color:white;
+  font-weight:600;
+  letter-spacing:-.09em;
+  padding-right:5px;
+}
+.section {
+  border-top:1px solid var(--line);
+  padding:56px 0;
+}
+.section:nth-of-type(even) {
+  background:var(--surface);
+}
+.split {
+  display: grid;
+  gap: 24px;
+}
+.summary {
+  font-size:18px;
+}
+.summary p+p {
+  margin-top:12px;
+}
+.grid {
+  margin-top:24px;
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:16px;
+}
+.card,.job,.degree,form,.contactinfo {
+  background:var(--bg);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:24px;
+}
+.card .tile {
+  display:grid;
+  place-items:center;
+  width:40px;
+  height:40px;
+  border-radius:10px;
+  background:var(--tint);
+  color:var(--accent);
+  margin-bottom:16px;
+}
+.card p,.degree p {
+  margin-top:8px;
+}
+.timeline {
+  border-left:2px solid var(--line);
+  margin-left:8px;
+  padding-left:24px;
+  display:grid;
+  gap:16px;
+}
+.job {
+  position:relative;
+}
+.job:before {
+  content:'';
+  position:absolute;
+  left:-32px;
+  top:30px;
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  background:var(--accent);
+  border:2px solid var(--bg);
+}
+.meta {
+  font-size:14px;
+  color:var(--muted);
+  font-weight:500;
+}
+.job h3 {
+  margin:6px 0;
+}
+.filters,.chips,.footlinks {
+  flex-wrap:wrap;
+  gap:8px;
+}
+.filters {
+  margin:24px 0 8px;
+}
+.filters button {
+  border-radius:24px;
+}
+.project {
+  display:flex;
+  flex-direction:column;
+}
+.project .meta {
+  color:var(--accent);
+  margin-bottom:8px;
+}
+.project strong {
+  color:var(--ink);
+}
+.chips {
+  list-style:none;
+  padding:16px 0;
+  margin:auto 0 0;
+}
+.chips li {
+  font-size:13px;
+  background:var(--tint);
+  color:var(--accent);
+  padding:3px 8px;
+  border-radius:5px;
+}
+.project a {
+  align-self:flex-start;
+}
+.contactgrid {
+  margin-top:24px;
+  display:grid;
+  grid-template-columns:1fr 1.2fr;
+  gap:24px;
+}
+.contactinfo {
+  align-self:start;
+}
+.contactinfo a {
+  display:flex;
+  align-items:center;
+  min-height:48px;
+  width:fit-content;
+}
+.contactinfo p {
+  margin:12px 0;
+}
+.field {
+  margin-bottom:16px;
+}
+label {
+  display:block;
+  font-weight:600;
+  color:var(--ink);
+  margin-bottom:4px;
+}
+input,textarea {
+  display:block;
+  width:100%;
+  min-height:48px;
+  padding:10px 12px;
+  border:1px solid var(--muted);
+  border-radius:6px;
+  background:var(--bg);
+  color:var(--ink);
+}
+textarea {
+  resize:vertical;
+}
+small,.note {
+  font-size:14px;
+  color:var(--muted);
+}
+.error {
+  color:#a52326;
+}
+.dark .error {
+  color:#ffaaaa;
+}
+[aria-invalid=true] {
+  border:2px solid #bc4040;
+}
+.feedback:not(:empty) {
+  margin-top:16px;
+  padding:12px;
+  border-left:3px solid var(--accent);
+  background:var(--tint);
+}
+.note {
+  margin:8px 0 16px;
+}
+footer {
+  border-top:1px solid var(--line);
+  padding:24px 0;
+}
+.footer {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  flex-wrap:wrap;
+}
+.floating {
+  pointer-events:auto;
+  position:fixed;
+  z-index:5;
+  right:6px;
+  bottom:16px;
+  width:48px;
+  height:48px;
+  border-radius:50%;
+  justify-content:center;
+  box-shadow:0 3px 12px #0f172a24;
+}
+.floating .icon {
+  width:24px;
+  height:24px;
+}
+.mobilebar {
+  pointer-events:none;
+}
+.sr {
+  position:absolute;
+  width:1px;
+  height:1px;
+  overflow:hidden;
+  clip-path:inset(50%);
+}
+@media(max-width:1060px) {
+  .mobile {
+    display:flex;
+  }
+  .nav {
+    display:none;
+    position:absolute;
+    top:100%;
+    left:0;
+    right:0;
+    background:var(--bg);
+    border-bottom:1px solid var(--line);
+    padding:8px 24px;
+    box-shadow:0 12px 16px #10204012;
+    max-height:65vh;
+    overflow:auto;
+  }
+  .nav.open {
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+  }
+  .grid {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  .hero {
+    gap:24px;
+  }
+}
+@media(max-width:800px) {
+  .wrap {
+    width:calc(100% - 48px);
+  }
+  .hero {
+    padding:40px 0;
+  }
+  .plate {
+    min-height:248px;
+  }
+.contactgrid {
+    grid-template-columns:1fr 1.2fr;
+    gap:12px;
+  }
+  .mobilebar {
+    position:fixed;
+    bottom:0;
+    left:0;
+    right:0;
+    height:64px;
+    background:var(--bg);
+    border-top:1px solid var(--line);
+    z-index:6;
+    display:flex;
+    align-items:center;
+    justify-content:flex-end;
+    padding:0 24px;
+    pointer-events:auto;
+  }
+  body {
+    padding-bottom:64px;
+  }
+  html {
+    scroll-padding-bottom:72px;
+  }
+  .floating {
+    position:static;
+    width:auto;
+    border-radius:24px;
+    padding:0 16px;
+    gap:8px;
+    font-size:14px;
+    font-weight:650;
+  }
+  .floating:after {
+    content:'WhatsApp';
+  }
+  .mobilebar {
+    bottom:auto;
+    top:calc(100dvh - 64px);
+  }
+  body {
+    height:100dvh;
+    padding:0;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+  }
+  .scrollarea {
+    overflow:auto;
+    flex:1;
+    scroll-padding:80px 0 16px;
+  }
+  .mobilebar {
+    position:relative;
+    top:auto;
+    flex:none;
+  }
+  .bar {
+    min-height:64px;
+  }
+  .hero .actions {
+    gap:8px;
+  }
+}
+@media(max-width:650px) {
+  h1 {
+    font-size:40px;
+  }
+  h2 {
+    font-size:28px;
+  }
+  h3 {
+    font-size:20px;
+  }
+  .wrap {
+    width:calc(100% - 32px);
+  }
+  .hero,.grid,.contactgrid {
+    grid-template-columns:1fr;
+  }
+  .hero {
+    gap:24px;
+    padding:32px 0;
+  }
+  .plate {
+    min-height:192px;
+  }
+  .monogram {
+    font-size:54px;
+  }
+  .section {
+    padding:32px 0;
+  }
+  .card,.degree,form,.contactinfo,.job {
+    padding:16px;
+  }
+  .loc {
+    margin-bottom:16px;
+  }
+  .lead,.summary {
+    font-size:16px;
+  }
+  .btn {
+    padding:10px 12px;
+  }
+  .footlinks {
+    gap:0;
+  }
+  .contactgrid {
+    gap:16px;
+  }
+  .bar {
+    gap:8px;
+  }
+  .theme,.mobile {
+    height:48px;
+  }
+  .mobilebar {
+    padding:0 16px;
+  }
+  .actions {
+    margin-top:16px;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*:before,*:after {
+    transition:none!important;
+    animation:none!important;
+  }
+}
+</style></head><body>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol><symbol id="i-out" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2"/></symbol><symbol id="i-wa" viewBox="0 0 24 24"><path d="M21 11.7a9 9 0 0 1-13.2 8L3 21l1.3-4.7A9 9 0 1 1 21 11.7Z"/><path d="M8 7c-2 3 3 9 7 9l1-2-2-1-1 1c-1.5-.7-2.5-1.7-3.3-3.3l1-1L9 7Z"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14A8 8 0 0 1 10 4a8.5 8.5 0 1 0 10 10Z"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol><symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 16"/></symbol><symbol id="i-layers" viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5Zm0 5 10 5 10-5M2 17l10 5 10-5"/></symbol><symbol id="i-nodes" viewBox="0 0 24 24"><circle cx="5" cy="12" r="2"/><circle cx="18" cy="5" r="2"/><circle cx="18" cy="19" r="2"/><path d="m7 11 9-5M7 13l9 5"/></symbol><symbol id="i-grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z"/></symbol><symbol id="i-data" viewBox="0 0 24 24"><path d="M3 3v17h18M7 16v-4m5 4V6m5 10V9"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V4m-6 6 6-6 6 6"/></symbol></svg><div class="scrollarea"><a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="#home"><span class="wordmark" aria-hidden="true">HN</span>Hamza Nasim</a>
+<nav class="nav" id="nav" aria-label="Main navigation"><a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#contact">Contact</a>
+</nav><div class="utility"><button class="theme" aria-label="Dark theme" aria-pressed="false"><span class="moon"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-moon"/></svg></span><span class="sun"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-sun"/></svg></span></button><button class="mobile" aria-label="Open menu" aria-controls="nav" aria-expanded="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-menu"/></svg></button></div></div>
+</header>
+<main id="main" tabindex="-1">
+
+<section id="home" class="hero wrap"><div><p class="loc"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-pin"/></svg>Rawalpindi, Pakistan</p><h1>Hamza Nasim</h1><p class="role">AI/ML Engineer</p><p class="lead">I build end-to-end AI applications for clinical tools, computer vision, speech and reasoning.</p><div class="actions"><a class="btn primary" href="#projects">View Projects <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a><a class="btn" href="resume.pdf" download>Download CV <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-download"/></svg></a><a class="btn green" href="https://wa.me/923330864026?text=Hi%20Hamza%2C%20I%20saw%20your%20portfolio" target="_blank" rel="noopener noreferrer">WhatsApp Me<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-wa"/></svg></a></div></div><div class="plate"><span class="monogram" aria-label="Hamza Nasim initials">HN</span><img src="photo.jpg" alt="Hamza Nasim wearing a dark suit in a modern lobby" hidden onload="this.hidden=false;this.previousElementSibling.hidden=true"></div>
+</section>
+
+<section id="about" class="section"><div class="wrap split"><h2>About</h2><div class="summary"><p>I’m a final-year Artificial Intelligence student at CUST in Islamabad, seeking an AI/ML Engineer role.</p><p>My work connects models to the people who use them. I’ve built clinical software that turns dictation into notes, analyzed speech and video together, and developed agents that reason through patterns.</p></div></div>
+</section>
+
+<section id="skills" class="section"><div class="wrap"><h2>Skills</h2><div class="grid">
+<article class="card"><span class="tile"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-nodes"/></svg></span><h3>AI/ML</h3><p>Machine learning, deep learning, computer vision, NLP, reinforcement learning, LLMs and speech-to-text.</p>
+</article>
+<article class="card"><span class="tile"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-code"/></svg></span><h3>Languages</h3><p>Python, C++, Dart and SQL.</p>
+</article>
+<article class="card"><span class="tile"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-layers"/></svg></span><h3>Frameworks</h3><p>Scikit-learn, XGBoost, Hugging Face, LangChain, LangGraph and Flutter.</p>
+</article>
+<article class="card"><span class="tile"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-grid"/></svg></span><h3>Backend and Deployment</h3><p>FastAPI, REST APIs, OpenRouter API, authentication, database integration and Render.</p>
+</article>
+<article class="card"><span class="tile"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-data"/></svg></span><h3>Data and Math</h3><p>Pandas, NumPy, Matplotlib, Seaborn, linear algebra, statistics and exploratory data analysis.</p>
+</article></div></div>
+</section>
+
+<section id="experience" class="section"><div class="wrap split"><h2>Experience</h2><div class="timeline">
+<article class="job"><p class="meta">Aug to Sep 2026</p><h3>AI Intern</h3><strong>EIOTAI</strong><p>Built clinical and speech-analysis applications, an ARC solver and a card strategy agent.</p>
+</article>
+<article class="job"><p class="meta">Jul to Aug 2025</p><h3>Machine Learning Intern</h3><strong>Elevvo Pathways · Remote</strong><p>Built models for student performance prediction, customer segmentation and sales forecasting.</p>
+</article>
+<article class="job"><p class="meta">Jun to Jul 2025</p><h3>Data Analyst Intern</h3><strong>Excelerate · Remote</strong><p>Cleaned and explored datasets and visualized patterns for segmentation and forecasting.</p>
+</article></div></div>
+</section>
+
+<section id="projects" class="section"><div class="wrap"><h2>Projects</h2><div class="filters" role="group" aria-label="Filter projects by category"><button type="button" aria-pressed="true">All</button><button type="button" aria-pressed="false">Applied AI</button><button type="button" aria-pressed="false">Reasoning agents</button><button type="button" aria-pressed="false">Developer tools</button></div><p id="count" class="meta" role="status">7 projects</p><div class="grid">
+<article class="card project" data-category="Developer tools"><p class="meta">Developer tools · Team FYP · In progress</p><h3>PatchSentinel</h3><p><strong>Problem</strong> · A security fix can leave similar Python code unchanged.</p><p><strong>What I built</strong> · Our final-year project checks whether a fix is complete. I’m building it as part of a team.</p><ul class="chips" aria-label="Technology"><li>Python</li><li>Security</li></ul><a class="btn" href="https://github.com/Hamzanasim27" target="_blank" rel="noopener noreferrer">GitHub Profile<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-out"/></svg></a>
+</article>
+<article class="card project" data-category="Applied AI"><p class="meta">Applied AI</p><h3>EMR System with AI Features</h3><p><strong>Problem</strong> · Clinical notes, dictation and medication reviews belong in one patient record.</p><p><strong>What I built</strong> · I built patient and doctor dashboards with English and Urdu dictation, SOAP note generation and medication interaction flags.</p><ul class="chips" aria-label="Technology"><li>Flutter</li><li>FastAPI</li><li>Render</li></ul><a class="btn" href="https://github.com/Hamzanasim27/emr-system" aria-label="View on GitHub: EMR System with AI Features" target="_blank" rel="noopener noreferrer">View on GitHub<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-out"/></svg></a>
+</article>
+<article class="card project" data-category="Applied AI"><p class="meta">Applied AI</p><h3>AI Speech and Video Analyzer</h3><p><strong>Problem</strong> · A speaker needs feedback on both delivery and body language.</p><p><strong>What I built</strong> · I built a pipeline that processes speech and video frames to produce structured feedback.</p><ul class="chips" aria-label="Technology"><li>Flutter</li><li>OpenRouter</li><li>Qwen 7B Instruct</li></ul><a class="btn" href="https://github.com/Hamzanasim27/SpeakSense-AI" aria-label="View on GitHub: AI Speech and Video Analyzer" target="_blank" rel="noopener noreferrer">View on GitHub<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-out"/></svg></a>
+</article>
+<article class="card project" data-category="Reasoning agents"><p class="meta">Reasoning agents</p><h3>MTG Card Strategy Agent</h3><p><strong>Problem</strong> · Card strategy depends on interpreting card data consistently.</p><p><strong>What I built</strong> · I combined a normalized card dataset, agent tools and a model in an interface that validates inputs.</p><ul class="chips" aria-label="Technology"><li>Python</li><li>Reinforcement learning</li></ul><a class="btn" href="https://github.com/Hamzanasim27/arc_solver" aria-label="View on GitHub: MTG Card Strategy Agent" target="_blank" rel="noopener noreferrer">View on GitHub<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-out"/></svg></a>
+</article>
+<article class="card project" data-category="Reasoning agents"><p class="meta">Reasoning agents</p><h3>ARC Solver</h3><p><strong>Problem</strong> · Each grid puzzle asks the solver to infer a rule from examples.</p><p><strong>What I built</strong> · I built a symbolic pipeline that generates transformation rules and checks them against the training grids.</p><ul class="chips" aria-label="Technology"><li>Python</li><li>Symbolic reasoning</li></ul><a class="btn" href="https://github.com/Hamzanasim27/arc_solver" aria-label="View on GitHub: ARC Solver" target="_blank" rel="noopener noreferrer">View on GitHub<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-out"/></svg></a>
+</article>
+<article class="card project" data-category="Applied AI"><p class="meta">Applied AI</p><h3>Offline AI Chatbot</h3><p><strong>Problem</strong> · An offline conversation interface needs to handle speech as well as text.</p><p><strong>What I built</strong> · I built a chatbot with speech recognition, text-to-speech and AI-generated replies.</p><ul class="chips" aria-label="Technology"><li>Python</li><li>Speech recognition</li></ul><a class="btn" href="https://github.com/Hamzanasim27" target="_blank" rel="noopener noreferrer">GitHub Profile<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-out"/></svg></a>
+</article>
+<article class="card project" data-category="Applied AI"><p class="meta">Applied AI</p><h3>Mood-Based Movie Recommender</h3><p><strong>Problem</strong> · Choosing a movie can start with how someone feels.</p><p><strong>What I built</strong> · I built a recommender that detects facial emotions and uses sentiment analysis to suggest movies.</p><ul class="chips" aria-label="Technology"><li>Python</li><li>Computer vision</li><li>Sentiment analysis</li></ul><a class="btn" href="https://github.com/Hamzanasim27" target="_blank" rel="noopener noreferrer">GitHub Profile<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-out"/></svg></a>
+</article></div></div>
+</section>
+
+<section id="education" class="section"><div class="wrap split"><h2>Education</h2>
+<article class="degree"><p class="meta">Sep 2023 to Jul 2027 (expected)</p><h3>BS Artificial Intelligence</h3><p>Capital University of Science and Technology (CUST), Islamabad</p>
+</article></div>
+</section>
+
+<section id="contact" class="section"><div class="wrap"><h2>Contact</h2><div class="contactgrid"><div class="contactinfo"><h3>Get in touch</h3><p>For AI/ML roles or project enquiries, reach me by email, phone or WhatsApp.</p><a href="mailto:hamzanasim727@email.com">hamzanasim727@email.com</a><a href="tel:+923330864026">+92 333 0864026</a><a class="btn green" href="https://wa.me/923330864026?text=Hi%20Hamza%2C%20I%20saw%20your%20portfolio" target="_blank" rel="noopener noreferrer">WhatsApp Me<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-wa"/></svg></a></div>
+<form id="contactform" novalidate><h3>Message on WhatsApp</h3><p class="note">All fields are required. Review your message in WhatsApp and press Send there.</p><div class="field"><label for="name">Name</label><input id="name" type="text" autocomplete="name" required maxlength="100" aria-describedby="name-error"><small class="error" id="name-error"></small></div><div class="field"><label for="email">Email</label><input id="email" type="email" autocomplete="email" required maxlength="254" aria-describedby="email-error"><small class="error" id="email-error"></small></div><div class="field"><label for="message">Message</label><textarea id="message" rows="4" required maxlength="1500" aria-describedby="message-error"></textarea><small class="error" id="message-error"></small></div><button class="btn green" type="submit">Open WhatsApp <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-wa"/></svg></button><div id="feedback" class="feedback" role="status"></div><a id="retry" class="btn" target="_blank" rel="noopener noreferrer" hidden>Open WhatsApp draft again <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-out"/></svg></a>
+</form></div></div>
+</section>
+</main>
+
+<footer><div class="wrap footer"><strong>Hamza Nasim</strong>
+<nav class="footlinks" aria-label="Social links"><a class="" href="https://github.com/Hamzanasim27" target="_blank" rel="noopener noreferrer">GitHub<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-out"/></svg></a><a class="" href="https://www.linkedin.com/in/hamzanasim-a5a16030b" target="_blank" rel="noopener noreferrer">LinkedIn<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-out"/></svg></a><a class="" href="https://www.instagram.com/hamza._.nasim27/" target="_blank" rel="noopener noreferrer">Instagram<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-out"/></svg></a><a class="" href="https://x.com/hamzanasim15" target="_blank" rel="noopener noreferrer">X<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-out"/></svg></a>
+</nav><a class="btn" href="#home">Back to top <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-up"/></svg></a></div>
+</footer></div><div class="mobilebar"><a class="floating" href="https://wa.me/923330864026?text=Hi%20Hamza%2C%20I%20saw%20your%20portfolio" target="_blank" rel="noopener noreferrer" aria-label="Contact Hamza on WhatsApp"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-wa"/></svg></a></div>
+
+<script>
+const select = selector => document.querySelector(selector);
+const nav = select('.nav'), menu = select('.mobile'), theme = select('.theme');
+const scroller = select('.scrollarea');
+function setTheme(dark) {
+  document.body.classList.toggle('dark',dark);
+  theme.setAttribute('aria-pressed',String(dark));
+  select('meta[name="theme-color"]').content = dark ? '#0f172a' : '#ffffff';
+}
+let preference;
+try { preference = localStorage.getItem('portfolio-theme') } catch {}
+setTheme(preference ? preference === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches);
+theme.onclick = () => {
+  const dark = !document.body.classList.contains('dark');
+  setTheme(dark);
+  try { localStorage.setItem('portfolio-theme',dark ? 'dark' : 'light') } catch {}
+};
+function setMenu(open) {
+  nav.classList.toggle('open',open);
+  menu.setAttribute('aria-expanded',String(open));
+  menu.setAttribute('aria-label',open ? 'Close menu' : 'Open menu');
+}
+menu.onclick = () => setMenu(!nav.classList.contains('open'));
+document.addEventListener('keydown',event => {
+  if (event.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); menu.focus() }
+});
+document.addEventListener('click',event => { if (!event.target.closest('header')) setMenu(false) });
+const navLinks = Array.from(nav.querySelectorAll('a'));
+navLinks.forEach(link => link.onclick = () => {
+  setMenu(false);
+  const section = document.querySelector(link.hash);
+  section.tabIndex = -1;
+  section.focus({preventScroll:true});
+});
+function trackSection(){
+  const bottom = matchMedia('(max-width:800px)').matches ? scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight-2 : window.scrollY+innerHeight >= document.documentElement.scrollHeight-2;
+  let active = navLinks[0];
+  for(const link of navLinks) if(select(link.hash).getBoundingClientRect().top <= 110) active=link;
+  if(bottom) active=navLinks[navLinks.length-1];
+  navLinks.forEach(link => {if(link===active) link.setAttribute('aria-current','location'); else link.removeAttribute('aria-current')});
+}
+window.addEventListener('scroll',trackSection,{passive:true});
+scroller.addEventListener('scroll',trackSection,{passive:true});
+window.addEventListener('resize',()=>{setMenu(false);trackSection()});
+trackSection();
+const filters = document.querySelectorAll('.filters button'), cards = document.querySelectorAll('.project');
+filters.forEach(button => button.onclick = () => {
+  const category = button.textContent;
+  filters.forEach(item => item.setAttribute('aria-pressed',String(item===button)));
+  let count=0;
+  cards.forEach(card => {card.hidden=category!=='All' && card.dataset.category!==category; if(!card.hidden) count++});
+  select('#count').textContent = count + (count===1 ? ' project' : ' projects') + (category==='All' ? '' : ' in '+category);
+});
+const form = select('form'), fields = Array.from(form.querySelectorAll('input,textarea'));
+function validate(field) {
+  const missing = {name:'Enter your name.',email:'Enter your email address.',message:'Write a message for Hamza.'};
+  let error = field.value.trim() ? '' : missing[field.id];
+  if(!error && field.validity.typeMismatch) error='Enter an email address such as name@example.com.';
+  field.setAttribute('aria-invalid',String(Boolean(error)));
+  select('#'+field.id+'-error').textContent=error;
+  return !error;
+}
+fields.forEach(field => field.oninput=()=>{
+  if(field.getAttribute('aria-invalid')==='true') validate(field);
+  select('#retry').hidden=true;
+  select('#feedback').textContent='';
+});
+form.onsubmit=event=>{
+  event.preventDefault();
+  const errors=fields.filter(field=>!validate(field));
+  if(errors.length){errors[0].focus();return}
+  const [name,email,message]=fields.map(field=>field.value.trim());
+  const url=new URL('https://wa.me/923330864026');
+  url.searchParams.set('text','Hi Hamza, I saw your portfolio.\n\n'+message+'\n\n'+name+'\n'+email);
+  const retry=select('#retry');
+  retry.href=url.href;
+  retry.hidden=false;
+  select('#feedback').textContent='Your draft is ready. Press Send in WhatsApp to deliver it.';
+  window.open(url.href,'_blank','noopener,noreferrer');
+};
+
+</script></body></html>
